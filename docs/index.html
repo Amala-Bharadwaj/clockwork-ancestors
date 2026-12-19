@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clockwork Ancestors</title>
+<meta name="description" content="Date the mammal family tree from mitochondrial DNA and grade every date against TimeTree.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Clockwork <em>Ancestors</em></h1>
+    <p>27 mammal mitochondrial genomes from NCBI. Pin one split to its known age, and the DNA dates every other split. Each date is graded against the TimeTree answer key.</p>
+  </div>
+  <div class="measure" role="group" aria-label="What to count">
+    <span class="label">Count differences in</span>
+    <div class="seg" id="measure">
+      <button data-v="dna" aria-pressed="true">DNA letters</button>
+      <button data-v="protein" aria-pressed="false">Protein letters</button>
+    </div>
+    <label class="switch"><input type="checkbox" id="corrected" checked><span></span>Correct for repeat changes at one site</label>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="tree-wrap" aria-label="Dated family tree">
+    <svg id="tree" role="img" aria-label="Family tree of 27 mammals dated from DNA"></svg>
+    <div class="legend">
+      <span><i class="dot"></i>Date from DNA</span>
+      <span><i class="ring"></i>TimeTree age</span>
+      <span><i class="bar ok"></i>Within 25 percent</span>
+      <span><i class="bar young"></i>DNA says too young</span>
+      <span><i class="bar old"></i>DNA says too old</span>
+      <span><i class="pin"></i>Pinned split</span>
+      <span><i class="cross"></i>Not a real group</span>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="block">
+      <h2>1. Pin a split you trust</h2>
+      <p class="hint">Click any split in the tree, or start from one of these.</p>
+      <div class="anchors" id="anchors"></div>
+    </div>
+    <div class="block score">
+      <h2>2. How the clock did</h2>
+      <div class="big"><span id="within">0</span><small> of <span id="total">0</span></small></div>
+      <p class="cap">splits dated within 25 percent of TimeTree</p>
+      <div class="row"><span>Typical date given</span><b id="ratio">-</b></div>
+      <div class="row"><span>Branching groups that are real</span><b id="clades">-</b></div>
+      <div class="row"><span>Whale's closest living relative</span><b id="whale">-</b></div>
+    </div>
+    <div class="block detail" id="detail" aria-live="polite">
+      <h2>3. Look at one split</h2>
+      <p class="hint">Hover a split in the tree.</p>
+    </div>
+  </aside>
+</main>
+
+<section class="sat">
+  <div class="sat-text">
+    <h2>Why a shallow pin fails</h2>
+    <p>Each dot is one pair of species: how long ago they split according to TimeTree, against how different their DNA is. A perfect clock would put every dot on the straight line set by your pinned split. Old pairs fall below the line because the same DNA letter can change more than once, so differences stop piling up. The correction switch estimates those hidden changes.</p>
+    <p class="hint" id="sat-note"></p>
+  </div>
+  <svg id="scatter" role="img" aria-label="DNA difference against TimeTree age for 351 species pairs"></svg>
+</section>
+
+<footer class="sources">
+  <h2>Data and method</h2>
+  <p>Genomes: NCBI RefSeq complete mitochondrial genomes (accessions listed when you hover a species). The 13 protein-coding genes of each genome are aligned to the human genes by amino acid, and the codons follow their amino acids. Tree shape: neighbor joining on the chosen distance, rooted on the platypus. Split heights: half the average distance between the two sides. Dates: height divided by the clock rate from your pinned splits. Answer key: TimeTree 5 consensus pairwise ages (Kumar et al. 2022, Molecular Biology and Evolution 39, msac174), fetched from the TimeTree API for all 351 pairs. Correction: Jukes-Cantor (1969) for DNA and the Poisson correction for protein.</p>
+  <p><a href="https://github.com/Amala-Bharadwaj/clockwork-ancestors">Source code and the scripts that rebuild the data</a></p>
+</footer>
+<div class="tip" id="tip" hidden></div>
+<script src="vendor/d3.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
