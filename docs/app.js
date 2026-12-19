@@ -105,7 +105,7 @@ function showTip(html, event) {
 const hideTip = () => { tip.hidden = true; };
 
 function drawTree() {
-  const { width, height } = svg.node().getBoundingClientRect();
+  const { clientWidth: width, clientHeight: height } = svg.node();
   const m = { top: 52, right: 330, bottom: 34, left: 12 };
   const { nodes, root } = model;
   const internal = nodes.filter(nd => !nd.leaf);
@@ -278,7 +278,7 @@ const scDots = sc.append("g");
 const pairs = data.timetree.map(p => ({ i: species.findIndex(s => s.accession === p.a), j: species.findIndex(s => s.accession === p.b), age: p.age, studies: p.studies }));
 
 function drawScatter() {
-  const { width, height } = sc.node().getBoundingClientRect();
+  const { clientWidth: width, clientHeight: height } = sc.node();
   const m = { top: 14, right: 20, bottom: 44, left: 64 };
   const { D, rate } = model;
   const pts = pairs.map(p => ({ ...p, d: D[p.i][p.j], key: `${p.i}-${p.j}` }));
